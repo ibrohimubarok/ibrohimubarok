@@ -1,0 +1,18 @@
+:root {
+    --bg: #f7f7fb; --fg: #1a1c2c; --accent: #3446d1; --line: #dcdde8;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif;
+}
+header, main, footer {
+    max-width: 900px; margin: 0 auto; padding: 16px 20px;
+}
+nav {
+    display: flex; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+}
+a {
+    color: var(--accent);
+}
