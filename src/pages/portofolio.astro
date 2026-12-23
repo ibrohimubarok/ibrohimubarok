@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const proyek = [
+    { judul: "Toko Kopi", deskripsi: "Situs pemesanan kopi." },
+    { judul: "Catatan Keuangan", deskripsi: "Pencatat pengeluaran harian." },
+];
+---
+
+<Layout title="Portofolio">
+    <h1>Portofolio</h1>
+    <div class="grid">
+        {proyek.map((p) => (
+            <article class="card">
+                <h2>{p.judul}</h2>
+                <p>{p.deskripsi}</p>
+            </article>
+        ))}
+    </div>
+</Layout>
+
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+    }
+    .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+    }
+</style>
