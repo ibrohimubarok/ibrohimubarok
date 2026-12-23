@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const keahlian = ["Go", "JavaScript", "PHP", "C#", "Python"];
+---
+
+<Layout title="Tentang">
+    <h1>Tentang saya</h1>
+    <p>Halo, saya Ibrohim Mubarok, pengembang web dari Indonesia.</p>
+    <p>Saya senang membuat website yang rapi dan mudah dipakai.</p>
+
+    <h2>Keahlian</h2>
+    <ul>
+        {keahlian.map((k) => (
+            <li>{k}</li>
+        ))}
+    </ul>
+
+    <h2>Pengalaman</h2>
+    <ul>
+        <li>2021 – 2025: D4 Teknik Informatika</li>
+        <li>2025: Full Stack Developer Internship at Pos Indonesia</li>
+    </ul>
+</Layout>
