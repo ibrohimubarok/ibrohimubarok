@@ -281,6 +281,7 @@ footer nav a:hover {
     gap: 8px;
     border-top: 1px solid var(--line);
     padding-top: 16px;
+    align-items: center;
 }
 
 footer nav[aria-label="Media sosial"] {
@@ -288,4 +289,39 @@ footer nav[aria-label="Media sosial"] {
     flex-wrap: wrap;
     align-items: center;
     gap: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.ke-atas {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    color: var(--accent);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.ke-atas:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.ke-atas svg {
+    transition: transform 0.2s;
+}
+
+.ke-atas:hover svg {
+    transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ke-atas,
+    .ke-atas svg {
+        transition: none;
+    }
 }
