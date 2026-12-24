@@ -152,6 +152,12 @@ button:hover {
     font-weight: 600;
 }
 
+/* About */
+.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
 /* Portofolio */
 .grid {
     display: grid;
