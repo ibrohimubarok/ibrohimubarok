@@ -13,10 +13,44 @@ const { title } = Astro.props;
     <body>
         <header>
             <nav>
-                <a href="/">Beranda</a>
-                <a href="/about">About</a>
-                <a href="/portofolio">Portofolio</a>
-                <a href="/contact">Contact</a>
+                <a
+                    href="/"
+                    aria-current={
+                        Astro.url.pathname === "/" ? "page" : undefined
+                    }
+                >
+                    Beranda
+                </a>
+                <a
+                    href="/about"
+                    aria-current={
+                        Astro.url.pathname.startsWith("/about")
+                            ? "page"
+                            : undefined
+                    }
+                >
+                    About
+                </a>
+                <a
+                    href="/portofolio"
+                    aria-current={
+                        Astro.url.pathname.startsWith("/portofolio")
+                            ? "page"
+                            : undefined
+                    }
+                >
+                    Portofolio
+                </a>
+                <a
+                    href="/contact"
+                    aria-current={
+                        Astro.url.pathname.startsWith("/contact")
+                            ? "page"
+                            : undefined
+                    }
+                >
+                    Contact
+                </a>
             </nav>
         </header>
         <main>
