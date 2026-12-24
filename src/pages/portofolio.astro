@@ -1,19 +1,36 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { db } from "../lib/db.js";
 
-const proyek = [
-    { judul: "Toko Kopi", deskripsi: "Situs pemesanan kopi." },
-    { judul: "Catatan Keuangan", deskripsi: "Pencatat pengeluaran harian." },
-];
+export const prerender = false;
+
+type Project = {
+    title: string;
+    description: string;
+};
+
+let project: Project[] = [];
+let gagal = false;
+
+try {
+    project = await db.collection("project").find().toArray();
+} catch (error) {
+    console.error(error);
+    gagal = true;
+}
 ---
 
 <Layout title="Portofolio">
     <h1>Portofolio</h1>
+
+    {gagal && <p>Data proyek belum bisa dimuat. Coba lagi nanti.</p>}
+    {!gagal && project.length === 0 && <p>Belum ada proyek.</p>}
+
     <div class="grid">
-        {proyek.map((p) => (
+        {project.map((p) => (
             <article class="card">
-                <h2>{p.judul}</h2>
-                <p>{p.deskripsi}</p>
+                <h2>{p.title}</h2>
+                <p>{p.description}</p>
             </article>
         ))}
     </div>
