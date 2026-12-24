@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { db } from "../lib/db.js";
+import { withDb } from "../lib/db";
 
 export const prerender = false;
 
@@ -35,22 +35,26 @@ if (Astro.request.method === "POST") {
         } else {
             const ip = Astro.clientAddress;
             const since = new Date(Date.now() - 10 * 60 * 1000);
-            const jumlah = await db
-                .collection("message")
-                .countDocuments({ ip, createdAt: { $gte: since } });
 
-            if (jumlah >= 3) {
-                error = "Terlalu banyak pesan. Coba lagi dalam 10 menit.";
-            } else {
-                await db.collection("message").insertOne({
+            const tersimpan = await withDb(async (db) => {
+                const coll = db.collection("message");
+                const jumlah = await coll.countDocuments({
+                    ip,
+                    createdAt: { $gte: since },
+                });
+                if (jumlah >= 3) return false;
+                await coll.insertOne({
                     name,
                     email,
                     message,
                     ip,
                     createdAt: new Date(),
                 });
-                return Astro.redirect("/contact?terkirim=1");
-            }
+                return true;
+            });
+
+            if (tersimpan) return Astro.redirect("/contact?terkirim=1");
+            error = "Terlalu banyak pesan. Coba lagi dalam 10 menit.";
         }
     } catch (e) {
         console.error(e);
