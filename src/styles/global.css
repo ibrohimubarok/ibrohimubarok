@@ -39,7 +39,6 @@ header, main, footer {
 main {
     padding-top: 40px;
     padding-bottom: 64px;
-    min-height: 70vh;
 }
 footer {
     color: var(--muted);
@@ -232,4 +231,54 @@ button {
     .card {
         transition: none;
     }
+}
+
+/* Footer selalu di bawah */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+header, main, footer {
+    width: 100%;
+}
+main {
+    flex: 1;
+}
+
+/* Isi footer */
+.footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 8px 0 20px;
+}
+.footer-grid strong {
+    color: var(--fg);
+}
+.footer-grid p {
+    margin: 4px 0 0;
+}
+footer nav {
+    flex-direction: column;
+    gap: 4px;
+    border: 0;
+    padding: 0;
+}
+footer nav a {
+    padding: 0;
+}
+footer nav a:hover {
+    background: none;
+    text-decoration: underline;
+}
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
 }
