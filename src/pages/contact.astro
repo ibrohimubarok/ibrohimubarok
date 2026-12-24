@@ -1,17 +1,136 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { db } from "../lib/db.js";
+
+export const prerender = false;
+
+let error = "";
+let name = "";
+let email = "";
+let message = "";
+const terkirim = Astro.url.searchParams.has("terkirim");
+
+if (Astro.request.method === "POST") {
+    try {
+        const data = await Astro.request.formData();
+
+        if (data.get("website")) {
+            return Astro.redirect("/contact?terkirim=1");
+        }
+
+        name = String(data.get("name") ?? "").trim();
+        email = String(data.get("email") ?? "").trim();
+        message = String(data.get("message") ?? "").trim();
+
+        if (!name || !email || !message) {
+            error = "Semua kolom wajib diisi.";
+        } else if (
+            name.length > 100 ||
+            email.length > 200 ||
+            message.length > 2000
+        ) {
+            error = "Isi terlalu panjang.";
+        } else if (!email.includes("@")) {
+            error = "Format email tidak valid.";
+        } else {
+            const ip = Astro.clientAddress;
+            const since = new Date(Date.now() - 10 * 60 * 1000);
+            const jumlah = await db
+                .collection("message")
+                .countDocuments({ ip, createdAt: { $gte: since } });
+
+            if (jumlah >= 3) {
+                error = "Terlalu banyak pesan. Coba lagi dalam 10 menit.";
+            } else {
+                await db.collection("message").insertOne({
+                    name,
+                    email,
+                    message,
+                    ip,
+                    createdAt: new Date(),
+                });
+                return Astro.redirect("/contact?terkirim=1");
+            }
+        }
+    } catch (e) {
+        console.error(e);
+        error = "Pesan gagal dikirim. Coba lagi nanti.";
+    }
+}
 ---
 
 <Layout title="Contact">
     <h1>Contact</h1>
     <p>Ingin bekerja sama atau sekadar menyapa? Hubungi saya:</p>
-    <ul>
-        <li>Email: ibrohimubarok@proton.me</li>
-        <li>
-            <a href="https://github.com/ibrohimubarok">GitHub</a>
-        </li>
-        <li>
-            <a href="https://www.linkedin.com/in/ibrohimubarok">LinkedIn</a>
-        </li>
-    </ul>
+
+    {terkirim && <p role="status">Terima kasih, pesan Anda sudah terkirim.</p>}
+    {error && <p role="alert">{error}</p>}
+
+    <form method="POST" action="/contact">
+        <input
+            class="trinput"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+        />
+        <label>
+            Name{" "}
+            <input
+                name="name"
+                value={name}
+                placeholder="John Doe"
+                maxlength="100"
+                required
+            />
+        </label>
+        <label>
+            Email{" "}
+            <input
+                type="email"
+                name="email"
+                value={email}
+                placeholder="example@gmail.com"
+                maxlength="200"
+                required
+            />
+        </label>
+        <label>
+            Message{" "}
+            <textarea
+                name="message"
+                rows="5"
+                placeholder="Hey there!"
+                maxlength="2000"
+                required
+            >{message}</textarea>
+        </label>
+        <button type="submit">Send</button>
+    </form>
 </Layout>
+
+<style>
+    form {
+        display: grid;
+        gap: 12px;
+        max-width: 480px;
+    }
+    label {
+        display: grid;
+        gap: 4px;
+    }
+    input,
+    textarea,
+    button {
+        font: inherit;
+        padding: 8px 10px;
+    }
+    button {
+        justify-self: start;
+        cursor: pointer;
+    }
+    .trinput {
+        position: absolute;
+        left: -9999px;
+    }
+</style>
