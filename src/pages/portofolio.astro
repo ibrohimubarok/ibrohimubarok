@@ -13,7 +13,7 @@ let project: Project[] = [];
 let gagal = false;
 
 try {
-    project = await db.collection("project").find().toArray();
+    project = await db.collection<Project>("proyek").find().toArray();
 } catch (error) {
     console.error(error);
     gagal = true;
