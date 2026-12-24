@@ -4,3 +4,9 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - cf@1.4.0
+
+patchedDependencies:
+  tr46@6.0.0: patches/tr46@6.0.0.patch

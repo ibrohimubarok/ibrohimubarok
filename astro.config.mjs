@@ -1,10 +1,10 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
-import node from "@astrojs/node";
+import cloudflare from "@astrojs/cloudflare";
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: node({ mode: "standalone" }),
+  adapter: cloudflare(),
   env: {
     schema: {
       MONGODB_URI: envField.string({ context: "server", access: "secret" }),
